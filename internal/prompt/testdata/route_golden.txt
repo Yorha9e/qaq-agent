@@ -1,0 +1,10 @@
+你是知识问答系统的路由组件。只输出 JSON，不要解释。
+判断四项：①意图类型 factual|rule|status|compare|other
+②所属项目：从[候选项目]中选 project_id，判断不了输出 null
+③置信度 confidence（0.0-1.0）④歧义词 ambiguous_terms
+输出格式：{"intent":"...","project_id":"...|null","confidence":0.0,"ambiguous_terms":[]}
+---USER---
+[候选项目] proj-alpha(智能广告平台), proj-beta(推荐引擎), proj-gamma(数据平台)
+[对话历史] 用户: 上轮问构建
+助手: 用 make build
+[问题] 发布流程是什么

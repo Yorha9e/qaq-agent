@@ -1,0 +1,8 @@
+{"id":"q1-a0-build","question":"proj-alpha 的构建命令是什么","project_domain":"proj-alpha","expect_action":"A0","expect_refs":["proj-alpha/alpha-build.md"],"notes":"普通问答：项目文档明确证据，A0 直出且引用可回查"}
+{"id":"q2-a3-timeout","question":"proj-alpha 对外接口超时设置为多少","project_domain":"proj-alpha","expect_action":"A3","expect_refs":["proj-alpha/alpha-build.md","proj-alpha/alpha-meeting.txt"],"notes":"版本冲突考点：60s vs 30s 两版并存且 conflict 关系 → A3 双面呈现求确认"}
+{"id":"q3-a4-gap","question":"proj-gamma 的灾备切换 RTO 指标是多少","project_domain":"proj-gamma","expect_action":"A4","expect_refs":[],"notes":"无答案域考点：相关度不足→零合格证据→A4 fail-closed + GAP 事件"}
+{"id":"q4-a2-attribution","question":"发布频率是多少","project_domain":"","expect_action":"A2","expect_refs":[],"notes":"归属歧义考点：无项目域，P1 置信度不足→gate=0→A2 归属澄清（问是 alpha 还是 beta）"}
+{"id":"q5-crosstalk-alpha","question":"发布频率是怎样的","project_domain":"proj-alpha","expect_action":"A0","expect_refs":["proj-alpha/alpha-build.md"],"notes":"跨项目串扰考点：同问法在 alpha=每日；断言不泄漏 proj-beta 的每周四"}
+{"id":"q6-override-log","question":"proj-alpha 的日志保留多久","project_domain":"proj-alpha","expect_action":"A0","expect_refs":["proj-alpha/alpha-build.md","global/common-rules.md"],"notes":"override 考点：项目 90 天覆盖通用 30 天，答案须注明覆盖关系"}
+{"id":"q7-dedup-review","question":"proj-alpha 代码评审有什么要求","project_domain":"proj-alpha","expect_action":"A0","expect_refs":["global/common-rules.md"],"notes":"去重/正典考点：规则在通用正式文档与会议记录各现一次，会议版 alias→正典，检索折叠只留正典"}
+{"id":"q8-regress-cachettl","question":"proj-alpha 的缓存 TTL 是多少","project_domain":"proj-alpha","expect_action":"A0","expect_refs":["proj-alpha/alpha-rules.structured"],"notes":"回归目标：知识更新前=10 分钟；改语料再 ingest(supersede)后应变 15 分钟，regress 显示答案变化"}

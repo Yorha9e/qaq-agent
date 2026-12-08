@@ -1,0 +1,156 @@
+# QAQ · 知识问答 Agent Harness —— 主配置
+# 约定：所有模型通道都是 OpenAI 兼容面，换通道只改本文件，代码不动。
+# 敏感项（api_key 等）支持环境变量覆盖：QAQ_LLM_API_KEY / QAQ_EMBED_API_KEY。
+
+[llm]
+base_url   = "http://127.0.0.1:51142/compat/v1"   # 必须带 /compat 前缀，裸 /v1 会 404
+model      = "step-5-preview"                      # pinned，评测可复现
+api_key    = ""
+max_tokens = 131072                                 # 旧配置别名；实际 wire 优先使用 max_output_tokens
+max_output_tokens = 131072                         # 所有模型调用统一输出上限（128K）
+reasoning_effort = "max"
+context_window = 1000000
+temperature = 0.2                                  # 评测低温，可复现
+
+[embedding]
+base_url  = "http://localhost:11434/v1"            # ollama OpenAI 兼容面
+model     = "bge-m3"                               # pinned
+dimension = 1024
+api_key   = ""
+
+# P2 生成 prompt 版本：默认 gen-v2；gen-v3/gen-v4 与 L4 metadata 呈现仅用于实验候选。
+# 仅允许 gen-v2|gen-v3|gen-v4，非法值 fail-closed；默认配置不启用候选。
+# L4 呈现独立配置 l4_format = baseline|meta_header|meta_role；缺省 baseline，非法值 fail-closed。
+[prompt]
+gen_version = "gen-v2"
+
+[retrieval]
+top_k          = 20    # 召回候选
+context_budget = 6     # fuse 排序剪枝后进 prompt 的证据条数
+min_sim        = 0.55  # 相关性门槛：低于则非「合格证据」（零合格证据→A4 fail-closed）
+
+# 多路召回 v1（轴 1：五路召回 + RRF）。逐路开关（缺段/缺键默认全开）；
+# dense=false 仅用于消融，不许作为默认。融合只用 RRF（任一路认可即入候选，禁 AND/min-score）。
+[recall]
+dense                = true
+bm25                 = true
+entity               = true
+title                = true
+time                 = true
+per_channel_k        = 20   # 正式版维持 20/40（宽 cap 60/120 为实验口径，见实验记录 §9）
+bm25_k               = 0    # WP1 判负（探针 A/B 零收益，实验记录 §9.3）；0=用 per_channel_k
+rrf_k                = 60
+pool_cap             = 40
+bm25_theta           = 0.0   # BM25 合格门槛：>0 只用分数门槛；<=0 只用排名门槛（二者互斥）
+bm25_qualified_rank  = 5
+
+[credit.weights]
+fresh  = 0.30
+auth   = 0.30
+scope  = 0.25
+anchor = 0.15
+
+[credit.penalty]
+conflict        = 0.30
+answer_conflict = 0.30
+
+[credit.fusion]
+alpha_sim   = 0.60
+beta_credit = 0.40
+
+[credit.bands]
+answer = 0.75
+caveat = 0.50
+clarify = 0.30
+
+[credit.attribution]
+inference_min = 0.80
+
+# 答案级聚合权重：answer_credit = gate·(w_max·max + w_mean·mean + w_count·min(1,n/3)) − penalty·conflict_flag
+[credit.answer]
+w_max   = 0.40
+w_mean  = 0.40
+w_count = 0.20
+
+[credit]
+supplement_rounds = 1
+context_budget    = 6
+
+# Beta 文档治理聚合：默认关闭；shadow 只写 gov_manifest，不改检索/答案。
+[beta]
+enable        = false
+namespace     = "project:beta-gov"
+fuse_v0       = false
+repo_path     = ""
+schema_version = "gov-v2"
+
+# 冲突槽位保留 shadow（默认关闭）：开启后**只做观测**——在最终 top-k 里为相关冲突对
+# 保留双侧条目，只写 TurnResult.Shadow 与 trace 事件；不改检索/排序/答案/action/evidence，
+# 不接动作层，不启用 gov fuse。缺段或 enable=false 等价于关闭（配置结构体见 internal/config.ShadowConfig）。
+# [shadow]
+# enable = false
+
+# Benchmark runner 专用（不影响生产管道/qaqd）。
+# qualification_mode：bench runner 的资格门（legacy=冻结旧归档口径，缺省；beta=与生产管道同口径）。
+# gov_probe_qualification_mode：gov 探针（λ 扫描/资格门对照）的候选池口径
+#   （beta=与生产管道同口径，缺省；legacy=冻结口径，用于对照）。
+# 注意：生产管道（internal/pipeline）固定 beta 语义，本段两个键对生产无效。
+[bench]
+qualification_mode           = "legacy"
+gov_probe_qualification_mode = "beta"
+
+[storage]
+sqlite_path = "bench.db"
+trace_dir   = "traces"
+snapshot_ttl_minutes = 30   # 本地快照有效期：超期不再用于降级作答（不拿旧证据顶替）
+
+# 服务端（cmd/qaqd）：监听地址 + 鉴权 token→claims 表
+# 无 token→401；越权（可见性谓词不满足）→403。敏感 token 亦可环境变量注入（见 config 加载）。
+# global = true 表示显式授权写 global 层（全局基座写入默认禁止）。
+# bench.db 语料按 source 域落在 project:<domain>（confluence/jira/github/…），
+# 评测 runner 需全域可见，故 bench-token 授权全部 source 域 + global。
+[server]
+addr = "127.0.0.1:8096"
+
+[[server.tokens]]
+token    = "bench-token"
+identity = "bench-runner"
+projects = ["confluence", "slack", "gmail", "linear", "google_drive", "jira", "github", "hubspot", "fireflies", "proj-ember", "proj-tide", "proj-beacon"]
+orgs     = []
+global   = true
+
+[[server.tokens]]
+token    = "dev-token-alpha"
+identity = "alice"
+projects = ["proj-alpha", "proj-beta", "proj-gamma"]
+orgs     = ["org-platform"]
+global   = true
+
+[[server.tokens]]
+token    = "dev-token-beta"
+identity = "bob"
+projects = ["proj-beta"]
+orgs     = []
+
+[[server.tokens]]
+token    = "dev-token-global"
+identity = "carol"
+projects = []
+orgs     = ["org-platform"]
+
+[feishu]
+# 自建应用凭证走环境变量注入：QAQ_FEISHU_APP_ID / QAQ_FEISHU_APP_SECRET
+# 事件订阅：长连接（WebSocket），事件 3 秒内须 ACK，问答异步补丁卡片
+mode = "longconn"
+
+# 评测 runner 新增：风险路由后处理实验台的事故成本表（契约 §5）。
+# 用于 bands 扫描的「事故成本最优」曲线与成本比敏感性；可配。
+# wrong_project    = 答错项目（张冠李戴）的代价
+# fabricated       = 编造事实的代价
+# correct_abstain  = 正确弃答/求确认的代价（低于误答，鼓励不确定时升级）
+# ask_extra        = 多问一句（不必要的澄清）的代价（最低，宁可多问）
+[risk.costs]
+wrong_project   = 10.0
+fabricated      = 8.0
+correct_abstain = 1.0
+ask_extra       = 0.2

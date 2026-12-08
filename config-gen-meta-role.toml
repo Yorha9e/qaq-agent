@@ -1,0 +1,124 @@
+# QAQ G0 SSE diagnostic: step-5-preview + 128k output, streaming transport.
+# Prompt remains gen-v2; judge uses the frozen judge-v2 rubric in code.
+# Retrieval/credit/cap/routing/governance settings are frozen.
+
+[llm]
+base_url   = "http://127.0.0.1:51142/compat/v1"
+model      = "step-5-preview"
+api_key    = ""
+max_tokens = 131072
+temperature = 0
+stream     = true
+
+[embedding]
+base_url  = "http://localhost:11434/v1"
+model     = "bge-m3"
+dimension = 1024
+api_key  = ""
+
+[prompt]
+gen_version = "gen-v2"
+l4_format = "meta_role"
+
+[retrieval]
+top_k          = 20
+context_budget = 6
+min_sim        = 0.55
+
+[recall]
+dense                = true
+bm25                 = true
+entity               = true
+title                = true
+time                 = true
+per_channel_k        = 20
+bm25_k               = 0
+rrf_k                = 60
+pool_cap             = 40
+bm25_theta           = 0.0
+bm25_qualified_rank  = 5
+
+[credit.weights]
+fresh  = 0.30
+auth   = 0.30
+scope  = 0.25
+anchor = 0.15
+
+[credit.penalty]
+conflict        = 0.30
+answer_conflict = 0.30
+
+[credit.fusion]
+alpha_sim   = 0.60
+beta_credit = 0.40
+
+[credit.bands]
+answer   = 0.75
+caveat   = 0.50
+clarify  = 0.30
+
+[credit.attribution]
+inference_min = 0.80
+
+[credit.answer]
+w_max   = 0.40
+w_mean  = 0.40
+w_count = 0.20
+
+[credit]
+supplement_rounds = 1
+context_budget    = 6
+
+[beta]
+enable        = false
+namespace     = "project:beta-gov"
+fuse_v0       = false
+repo_path     = ""
+schema_version = "gov-v2"
+
+[bench]
+qualification_mode           = "legacy"
+gov_probe_qualification_mode = "beta"
+
+[storage]
+sqlite_path = "bench.db"
+trace_dir   = "traces"
+snapshot_ttl_minutes = 30
+
+[server]
+addr = "127.0.0.1:8096"
+
+[[server.tokens]]
+token    = "bench-token"
+identity = "bench-runner"
+projects = ["confluence", "slack", "gmail", "linear", "google_drive", "jira", "github", "hubspot", "fireflies", "proj-ember", "proj-tide", "proj-beacon"]
+orgs     = []
+global   = true
+
+[[server.tokens]]
+token    = "dev-token-alpha"
+identity = "alice"
+projects = ["proj-alpha", "proj-beta", "proj-gamma"]
+orgs     = ["org-platform"]
+global   = true
+
+[[server.tokens]]
+token    = "dev-token-beta"
+identity = "bob"
+projects = ["proj-beta"]
+orgs     = []
+
+[[server.tokens]]
+token    = "dev-token-global"
+identity = "carol"
+projects = []
+orgs     = ["org-platform"]
+
+[feishu]
+mode = "longconn"
+
+[risk.costs]
+wrong_project   = 10.0
+fabricated      = 8.0
+correct_abstain = 1.0
+ask_extra       = 0.2

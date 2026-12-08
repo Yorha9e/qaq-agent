@@ -1,0 +1,43 @@
+# Binaries
+/bin/
+*.exe
+*.out
+
+# Go
+/go-build/
+*.test
+
+# Local config and secrets
+.env
+.env.*
+config.local.toml
+*.pem
+*.key
+
+# Sanitized config.toml / config-*.toml examples are tracked intentionally.
+# Do not replace them with real credentials or internal endpoints.
+
+# Runtime data
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+/var/
+/traces/
+/snapshots/
+
+# Logs
+*.log
+
+# Dependencies
+/node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc

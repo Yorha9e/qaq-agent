@@ -1,0 +1,145 @@
+name: qaq-minimal-loop
+
+services:
+  qaqd:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile
+      args:
+        GO_IMAGE: ${QAQ_GO_IMAGE:-docker.io/library/golang:1.26.11-bookworm}
+        RUNTIME_IMAGE: ${QAQ_RUNTIME_IMAGE:-docker.io/library/debian:bookworm-slim}
+    image: qaq-agent:0.1.0-minimal-loop
+    command:
+      - qaqd
+      - -config
+      - /opt/qaq/config.toml
+      - -seed
+      - /opt/qaq/corpus
+      - -addr
+      - 0.0.0.0:8096
+    environment:
+      QAQ_LLM_API_KEY: ${QAQ_LLM_API_KEY:-}
+      QAQ_EMBED_API_KEY: ${QAQ_EMBED_API_KEY:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "127.0.0.1:${QAQD_HOST_PORT:-8096}:8096"
+    volumes:
+      - qaq-data:/data
+      - ./config.toml:/opt/qaq/config.toml:ro
+      - ../../demo-corpus:/opt/qaq/corpus:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8096/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+    restart: unless-stopped
+
+  demo:
+    image: qaq-agent:0.1.0-minimal-loop
+    command:
+      - qaq-feishu
+      - demo
+      - -config
+      - /opt/qaq/config.toml
+      - -server
+      - http://qaqd:8096
+      - -token
+      - bench-token
+      - -project
+      - proj-alpha
+      - -thread
+      - feishu:demo
+      - -q
+      - ${QAQ_DEMO_QUESTION:-proj-alpha 的构建命令是什么}
+      - -out
+      - /data/run-evidence/feishu/demo-card.json
+      - -trace-dir
+      - /data/run-evidence/feishu/traces
+    environment:
+      QAQ_LLM_API_KEY: ${QAQ_LLM_API_KEY:-}
+      QAQ_EMBED_API_KEY: ${QAQ_EMBED_API_KEY:-}
+      QAQ_FEISHU_APP_ID: ${QAQ_FEISHU_APP_ID:-demo-app}
+      QAQ_FEISHU_APP_SECRET: ${QAQ_FEISHU_APP_SECRET:-demo-secret}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - qaq-data:/data
+      - ./config.toml:/opt/qaq/config.toml:ro
+    depends_on:
+      qaqd:
+        condition: service_healthy
+    restart: "no"
+
+  bench:
+    image: qaq-agent:0.1.0-minimal-loop
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        run_id="minimal-loop-$$(date -u +%Y%m%dT%H%M%SZ)"
+        exec qaq-bench run \
+          -config /opt/qaq/config.toml \
+          -server http://qaqd:8096 \
+          -token bench-token \
+          -baseline enhanced \
+          -claims modeB \
+          -mode full \
+          -order grouped \
+          -set /opt/qaq/bench-questions.jsonl \
+          -out "/data/bench-results/$${run_id}.jsonl" \
+          -trace-dir /data/bench-results/traces \
+          -run-id "$$run_id" \
+          -db /data/qaq.db \
+          -concurrency 1 \
+          -temperature 0
+    environment:
+      QAQ_LLM_API_KEY: ${QAQ_LLM_API_KEY:-}
+      QAQ_EMBED_API_KEY: ${QAQ_EMBED_API_KEY:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - qaq-data:/data
+      - ./config.toml:/opt/qaq/config.toml:ro
+      - ./bench-questions.jsonl:/opt/qaq/bench-questions.jsonl:ro
+    depends_on:
+      qaqd:
+        condition: service_healthy
+    restart: "no"
+
+  feishu:
+    image: qaq-agent:0.1.0-minimal-loop
+    profiles: ["feishu"]
+    command:
+      - qaq-feishu
+      - run
+      - -config
+      - /opt/qaq/config.toml
+      - -server
+      - http://qaqd:8096
+      - -token
+      - bench-token
+      - -threads
+      - /data/threads.db
+      - -trace-dir
+      - /data/traces
+      - -snapshots
+      - /data/snapshots
+    environment:
+      QAQ_LLM_API_KEY: ${QAQ_LLM_API_KEY:-}
+      QAQ_EMBED_API_KEY: ${QAQ_EMBED_API_KEY:-}
+      QAQ_FEISHU_APP_ID: ${QAQ_FEISHU_APP_ID:-}
+      QAQ_FEISHU_APP_SECRET: ${QAQ_FEISHU_APP_SECRET:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - qaq-data:/data
+      - ./config.toml:/opt/qaq/config.toml:ro
+    depends_on:
+      qaqd:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  qaq-data:

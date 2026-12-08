@@ -1,0 +1,2917 @@
+{
+  "schema_version": "fb-bench-report-v1",
+  "generated_at": "2026-12-02T13:36:13.6033649Z",
+  "scenario_count": 16,
+  "passed": 16,
+  "failed": 0,
+  "synthetic": true,
+  "applied_to_runtime": false,
+  "scenarios": [
+    {
+      "id": "up",
+      "category": "up",
+      "description": "up adds +5 per-mille reputation and one feedback count in shadow only",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-up",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/up.md#S~0": {
+              "ref": "docs/up.md#S~0",
+              "entry_id": "e_up",
+              "content_hash": "hash_up",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-up": {
+              "entity_id": "ent-up",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-up",
+                "doc": "docs/up.md",
+                "docs": [
+                  "docs/up.md"
+                ],
+                "entity_id": "ent-up",
+                "actor": "bench",
+                "reason": "useful",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-up",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/up.md#S~0",
+                      "entry_id": "e_up",
+                      "content_hash": "hash_up",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/up.md"
+                    }
+                  ],
+                  "entity_id": "ent-up",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "useful",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "up-key",
+                  "state_version": 1,
+                  "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-up",
+                "doc": "docs/up.md",
+                "docs": [
+                  "docs/up.md"
+                ],
+                "entity_id": "ent-up",
+                "actor": "bench",
+                "reason": "useful",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "4227d7aa260656af9fa78a48351e59cee4481bfb62653f8efe4a17aee4ec3ecd"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "confirm",
+      "category": "confirm",
+      "description": "confirm adds +10 per-mille reputation and records expected_action",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-confirm",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/confirm.md#S~0": {
+              "ref": "docs/confirm.md#S~0",
+              "entry_id": "e_confirm",
+              "content_hash": "hash_confirm",
+              "entry_version": 1,
+              "reputation": 10,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [
+                "A3"
+              ],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-confirm": {
+              "entity_id": "ent-confirm",
+              "reputation": 10,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [
+                "A3"
+              ],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "confirm",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-confirm",
+                "doc": "docs/confirm.md",
+                "docs": [
+                  "docs/confirm.md"
+                ],
+                "entity_id": "ent-confirm",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-confirm",
+                  "type": "confirm",
+                  "target_refs": [
+                    {
+                      "ref": "docs/confirm.md#S~0",
+                      "entry_id": "e_confirm",
+                      "content_hash": "hash_confirm",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/confirm.md"
+                    }
+                  ],
+                  "entity_id": "ent-confirm",
+                  "feedback_scope": "project:proj-alpha",
+                  "expected_action": "A3",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "confirm-key",
+                  "state_version": 1,
+                  "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "confirm",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-confirm",
+                "doc": "docs/confirm.md",
+                "docs": [
+                  "docs/confirm.md"
+                ],
+                "entity_id": "ent-confirm",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "01a7b6a49c554845a76a1ca99a27f30416250f4dbe44757a55401adaa0f10b1a"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "down",
+      "category": "down",
+      "description": "down subtracts 10 per-mille reputation, requests review, and raises shadow cache epoch",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-down",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123",
+          "cache_epoch": 1,
+          "invalidation_required": true,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/down.md#S~0": {
+              "ref": "docs/down.md#S~0",
+              "entry_id": "e_down",
+              "content_hash": "hash_down",
+              "entry_version": 1,
+              "reputation": -10,
+              "feedback_count": 0,
+              "review": "PENDING_REVIEW",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-down": {
+              "entity_id": "ent-down",
+              "reputation": -10,
+              "feedback_count": 0,
+              "review": "PENDING_REVIEW",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "down",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-down",
+                "doc": "docs/down.md",
+                "docs": [
+                  "docs/down.md"
+                ],
+                "entity_id": "ent-down",
+                "actor": "bench",
+                "reason": "outdated",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-down",
+                  "type": "down",
+                  "target_refs": [
+                    {
+                      "ref": "docs/down.md#S~0",
+                      "entry_id": "e_down",
+                      "content_hash": "hash_down",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/down.md"
+                    }
+                  ],
+                  "entity_id": "ent-down",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "outdated",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "down-key",
+                  "state_version": 1,
+                  "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123",
+                  "derived_from_seq": 1,
+                  "applied": true,
+                  "cache_epoch": 1,
+                  "invalidation_required": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "down",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-down",
+                "doc": "docs/down.md",
+                "docs": [
+                  "docs/down.md"
+                ],
+                "entity_id": "ent-down",
+                "actor": "bench",
+                "reason": "outdated",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "9d2569e57963546c0cf102f7a7f34d495e7fddf81c82f2d1edcee8fe1e0f3123"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "correction-supersede",
+      "category": "correction+supersede",
+      "description": "supersede records a would-be STALE overlay without changing real entry status",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-supersede",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c",
+          "cache_epoch": 1,
+          "invalidation_required": true,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/supersede.md#S~0": {
+              "ref": "docs/supersede.md#S~0",
+              "entry_id": "e_supersede",
+              "content_hash": "hash_supersede",
+              "entry_version": 1,
+              "reputation": 0,
+              "feedback_count": 0,
+              "review": "NONE",
+              "would_be_liveness": "STALE",
+              "expected_actions": [],
+              "corrections": [
+                {
+                  "kind": "supersede",
+                  "content": "timeout = 120",
+                  "refs": [
+                    "docs/supersede.md#S~0"
+                  ],
+                  "seq": 1
+                }
+              ],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-supersede": {
+              "entity_id": "ent-supersede",
+              "reputation": 0,
+              "feedback_count": 0,
+              "review": "NONE",
+              "would_be_liveness": "STALE",
+              "expected_actions": [],
+              "corrections": [
+                {
+                  "kind": "supersede",
+                  "content": "timeout = 120",
+                  "refs": [
+                    "docs/supersede.md#S~0"
+                  ],
+                  "seq": 1
+                }
+              ],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "correction",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-supersede",
+                "doc": "docs/supersede.md",
+                "docs": [
+                  "docs/supersede.md"
+                ],
+                "entity_id": "ent-supersede",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-supersede",
+                  "type": "correction",
+                  "target_refs": [
+                    {
+                      "ref": "docs/supersede.md#S~0",
+                      "entry_id": "e_supersede",
+                      "content_hash": "hash_supersede",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/supersede.md"
+                    }
+                  ],
+                  "entity_id": "ent-supersede",
+                  "feedback_scope": "project:proj-alpha",
+                  "correction_content": "timeout = 120",
+                  "correction_kind": "supersede",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "supersede-key",
+                  "state_version": 1,
+                  "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c",
+                  "derived_from_seq": 1,
+                  "applied": true,
+                  "cache_epoch": 1,
+                  "invalidation_required": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "correction",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-supersede",
+                "doc": "docs/supersede.md",
+                "docs": [
+                  "docs/supersede.md"
+                ],
+                "entity_id": "ent-supersede",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "d774b3f22769f434c03f401182dff9ac96738bf72496e6f8a449bc8de3b0022c"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "correction-conflict",
+      "category": "correction+conflict",
+      "description": "conflict records the same would-be conflict pair on both refs and the entity aggregate",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-conflict",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7",
+          "cache_epoch": 1,
+          "invalidation_required": true,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/conflict-a.md#S~0": {
+              "ref": "docs/conflict-a.md#S~0",
+              "entry_id": "e_conflict_a",
+              "content_hash": "hash_conflict_a",
+              "entry_version": 1,
+              "reputation": 0,
+              "feedback_count": 0,
+              "review": "NONE",
+              "would_be_liveness": "CONFLICT",
+              "expected_actions": [],
+              "corrections": [
+                {
+                  "kind": "conflict",
+                  "content": "two incompatible timeout rules",
+                  "refs": [
+                    "docs/conflict-a.md#S~0",
+                    "docs/conflict-b.md#S~0"
+                  ],
+                  "seq": 1
+                }
+              ],
+              "last_seq": 1
+            },
+            "docs/conflict-b.md#S~0": {
+              "ref": "docs/conflict-b.md#S~0",
+              "entry_id": "e_conflict_b",
+              "content_hash": "hash_conflict_b",
+              "entry_version": 1,
+              "reputation": 0,
+              "feedback_count": 0,
+              "review": "NONE",
+              "would_be_liveness": "CONFLICT",
+              "expected_actions": [],
+              "corrections": [
+                {
+                  "kind": "conflict",
+                  "content": "two incompatible timeout rules",
+                  "refs": [
+                    "docs/conflict-a.md#S~0",
+                    "docs/conflict-b.md#S~0"
+                  ],
+                  "seq": 1
+                }
+              ],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-conflict": {
+              "entity_id": "ent-conflict",
+              "reputation": 0,
+              "feedback_count": 0,
+              "review": "NONE",
+              "would_be_liveness": "CONFLICT",
+              "expected_actions": [],
+              "corrections": [
+                {
+                  "kind": "conflict",
+                  "content": "two incompatible timeout rules",
+                  "refs": [
+                    "docs/conflict-a.md#S~0",
+                    "docs/conflict-b.md#S~0"
+                  ],
+                  "seq": 1
+                }
+              ],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "correction",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-conflict",
+                "doc": "docs/conflict-a.md",
+                "docs": [
+                  "docs/conflict-a.md",
+                  "docs/conflict-b.md"
+                ],
+                "entity_id": "ent-conflict",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-conflict",
+                  "type": "correction",
+                  "target_refs": [
+                    {
+                      "ref": "docs/conflict-a.md#S~0",
+                      "entry_id": "e_conflict_a",
+                      "content_hash": "hash_conflict_a",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/conflict-a.md"
+                    },
+                    {
+                      "ref": "docs/conflict-b.md#S~0",
+                      "entry_id": "e_conflict_b",
+                      "content_hash": "hash_conflict_b",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/conflict-b.md"
+                    }
+                  ],
+                  "entity_id": "ent-conflict",
+                  "feedback_scope": "project:proj-alpha",
+                  "correction_content": "two incompatible timeout rules",
+                  "correction_kind": "conflict",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "conflict-key",
+                  "state_version": 1,
+                  "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7",
+                  "derived_from_seq": 1,
+                  "applied": true,
+                  "cache_epoch": 1,
+                  "invalidation_required": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "correction",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-conflict",
+                "doc": "docs/conflict-a.md",
+                "docs": [
+                  "docs/conflict-a.md",
+                  "docs/conflict-b.md"
+                ],
+                "entity_id": "ent-conflict",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "fb5e2f6b555a0cbd81d2e7c72340eea0eb86962ec97687087cb7269aa4a6b5f7"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "gap",
+      "category": "gap",
+      "description": "gap registers a missing-ref audit record without changing reputation review or liveness",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-gap",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {},
+          "entities": {},
+          "gaps": [
+            {
+              "refs": [
+                "docs/missing.md#S~0"
+              ],
+              "entity_id": "ent-gap",
+              "fact_key": "fact:timeout",
+              "reason": "missing timeout policy",
+              "trace_id": "trace-gap",
+              "doc": "docs/missing.md",
+              "seq": 1
+            }
+          ]
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "gap",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-gap",
+                "doc": "docs/missing.md",
+                "docs": [
+                  "docs/missing.md"
+                ],
+                "entity_id": "ent-gap",
+                "actor": "bench",
+                "reason": "missing timeout policy",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-gap",
+                  "type": "gap",
+                  "target_refs": [
+                    {
+                      "ref": "docs/missing.md#S~0",
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/missing.md"
+                    }
+                  ],
+                  "entity_id": "ent-gap",
+                  "fact_key": "fact:timeout",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "missing timeout policy",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "gap-key",
+                  "state_version": 1,
+                  "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "gap",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-gap",
+                "doc": "docs/missing.md",
+                "docs": [
+                  "docs/missing.md"
+                ],
+                "entity_id": "ent-gap",
+                "actor": "bench",
+                "reason": "missing timeout policy",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "531ac04f26c7a58b9b526deba6f95f78e90006e0948056c82039c92c5b7a1911"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "scope-isolation",
+      "category": "scope 隔离",
+      "description": "identical refs in two projects keep independent shadow state and claims-filtered replay",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "up-alpha",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "down-beta",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 2,
+          "state_version": 1,
+          "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/shared.md#S~0": {
+              "ref": "docs/shared.md#S~0",
+              "entry_id": "e_scope_alpha",
+              "content_hash": "hash_scope_alpha",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-shared": {
+              "entity_id": "ent-shared",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        },
+        "project:proj-beta": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-beta",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 2,
+          "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3",
+          "cache_epoch": 1,
+          "invalidation_required": true,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/shared.md#S~0": {
+              "ref": "docs/shared.md#S~0",
+              "entry_id": "e_scope_beta",
+              "content_hash": "hash_scope_beta",
+              "entry_version": 1,
+              "reputation": -10,
+              "feedback_count": 0,
+              "review": "PENDING_REVIEW",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 2
+            }
+          },
+          "entities": {
+            "ent-shared": {
+              "entity_id": "ent-shared",
+              "reputation": -10,
+              "feedback_count": 0,
+              "review": "PENDING_REVIEW",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 2
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-scope-alpha",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-scope-alpha",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/shared.md#S~0",
+                      "entry_id": "e_scope_alpha",
+                      "content_hash": "hash_scope_alpha",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/shared.md"
+                    }
+                  ],
+                  "entity_id": "ent-shared",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "scope-alpha-key",
+                  "state_version": 1,
+                  "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-scope-alpha",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4"
+              },
+              {
+                "kind": "feedback",
+                "seq": 2,
+                "wall_ts": 2000,
+                "op": "feedback",
+                "type": "down",
+                "scope": "project:proj-beta",
+                "trace_id": "trace-scope-beta",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-scope-beta",
+                  "type": "down",
+                  "target_refs": [
+                    {
+                      "ref": "docs/shared.md#S~0",
+                      "entry_id": "e_scope_beta",
+                      "content_hash": "hash_scope_beta",
+                      "entry_version": 1,
+                      "scope": "project:proj-beta",
+                      "project_id": "proj-beta",
+                      "doc": "docs/shared.md"
+                    }
+                  ],
+                  "entity_id": "ent-shared",
+                  "feedback_scope": "project:proj-beta",
+                  "actor": "bench",
+                  "timestamp": 2000,
+                  "idempotency_key": "scope-beta-key",
+                  "state_version": 1,
+                  "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3",
+                  "derived_from_seq": 2,
+                  "applied": true,
+                  "cache_epoch": 1,
+                  "invalidation_required": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 2,
+                "wall_ts": 2000,
+                "op": "feedback",
+                "type": "down",
+                "scope": "project:proj-beta",
+                "trace_id": "trace-scope-beta",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4"
+              },
+              "project:proj-beta": {
+                "state_version": 1,
+                "derived_from_seq": 2,
+                "state_hash": "d4c1af8a99238be17fd7d2895c9361fac03c9e0959fe6e7acb787615fcd09df3"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        },
+        {
+          "name": "alpha-visible",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-scope-alpha",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-scope-alpha",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/shared.md#S~0",
+                      "entry_id": "e_scope_alpha",
+                      "content_hash": "hash_scope_alpha",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/shared.md"
+                    }
+                  ],
+                  "entity_id": "ent-shared",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "scope-alpha-key",
+                  "state_version": 1,
+                  "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-scope-alpha",
+                "doc": "docs/shared.md",
+                "docs": [
+                  "docs/shared.md"
+                ],
+                "entity_id": "ent-shared",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "78cdeea73444b8f7440d757fb1593f9b97aa05acd9d5e0d3302beae04897d5c4"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "entry-version-binding",
+      "category": "entry 版本绑定",
+      "description": "feedback accepts an exact expected_entry_version and preserves the bound snapshot",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "submit-versioned",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/version.md#S~0": {
+              "ref": "docs/version.md#S~0",
+              "entry_id": "e_version",
+              "content_hash": "hash_version_2",
+              "entry_version": 2,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-version": {
+              "entity_id": "ent-version",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-version",
+                "doc": "docs/version.md",
+                "docs": [
+                  "docs/version.md"
+                ],
+                "entity_id": "ent-version",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-version",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/version.md#S~0",
+                      "entry_id": "e_version",
+                      "content_hash": "hash_version_2",
+                      "entry_version": 2,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/version.md"
+                    }
+                  ],
+                  "entity_id": "ent-version",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "version-key",
+                  "expected_entry_version": 2,
+                  "expected_entry_version_set": true,
+                  "state_version": 1,
+                  "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-version",
+                "doc": "docs/version.md",
+                "docs": [
+                  "docs/version.md"
+                ],
+                "entity_id": "ent-version",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "34f7d57c5b90c578b06dcb20cf23103e03017284412b604d10094a341dca1b8c"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "idempotency",
+      "category": "幂等",
+      "description": "same scope and key retry returns the original seq without a second projection",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "first-up",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "retry-up",
+          "action": "feedback",
+          "pass": true,
+          "appended": false,
+          "applied": true,
+          "idempotent": true,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/idem.md#S~0": {
+              "ref": "docs/idem.md#S~0",
+              "entry_id": "e_idem",
+              "content_hash": "hash_idem",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-idem": {
+              "entity_id": "ent-idem",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-idem",
+                "doc": "docs/idem.md",
+                "docs": [
+                  "docs/idem.md"
+                ],
+                "entity_id": "ent-idem",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-idem",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/idem.md#S~0",
+                      "entry_id": "e_idem",
+                      "content_hash": "hash_idem",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/idem.md"
+                    }
+                  ],
+                  "entity_id": "ent-idem",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "idem-key",
+                  "state_version": 1,
+                  "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-idem",
+                "doc": "docs/idem.md",
+                "docs": [
+                  "docs/idem.md"
+                ],
+                "entity_id": "ent-idem",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "355c3be75a316c1bc783e0624a4d015b7920e2ce1ecf6e90c2aa6a9fdfba530c"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "stale-binding",
+      "category": "STALE_BINDING",
+      "description": "entry re-ingest makes prior feedback stale and forces the regression gate to fail closed",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "up-before-edit",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "07d650df2fe4aaded8d0c4074643cd15580c3937e76d63339ac8098b347bde3d",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "reingest-v2",
+          "action": "entry_update",
+          "pass": true,
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+          "reason_codes": [],
+          "stale_binding": true,
+          "stale_seqs": [
+            1
+          ]
+        },
+        {
+          "id": "gate-after-edit",
+          "action": "regression",
+          "pass": true,
+          "appended": true,
+          "applied": false,
+          "idempotent": false,
+          "seq": 2,
+          "state_version": 0,
+          "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+          "reason_codes": [
+            "STALE_BINDING"
+          ],
+          "verdict": "fail",
+          "stale_binding": true,
+          "stale_seqs": [
+            1
+          ]
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 0,
+          "derived_from_seq": 0,
+          "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {},
+          "entities": {},
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-stale-up",
+                "doc": "docs/stale.md",
+                "docs": [
+                  "docs/stale.md"
+                ],
+                "entity_id": "ent-stale",
+                "actor": "bench",
+                "reason_codes": [
+                  "STALE_BINDING"
+                ],
+                "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-stale-up",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/stale.md#S~0",
+                      "entry_id": "e_stale_v1",
+                      "content_hash": "hash_stale_v1",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/stale.md"
+                    }
+                  ],
+                  "entity_id": "ent-stale",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "stale-up-key",
+                  "state_version": 1,
+                  "state_hash": "07d650df2fe4aaded8d0c4074643cd15580c3937e76d63339ac8098b347bde3d",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "feedback_regression",
+                "seq": 2,
+                "wall_ts": 3000,
+                "op": "feedback_regression",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-stale-gate",
+                "actor": "bench",
+                "reason": "synthetic stale negative control",
+                "reason_codes": [
+                  "STALE_BINDING"
+                ],
+                "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+                "verdict": "fail",
+                "event": {
+                  "op": "feedback_regression",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-stale-gate",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "synthetic stale negative control",
+                  "actor": "bench",
+                  "timestamp": 3000,
+                  "idempotency_key": "stale-gate-key",
+                  "expected_state_version_set": true,
+                  "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e",
+                  "reason_codes": [
+                    "STALE_BINDING"
+                  ],
+                  "baseline": {
+                    "questions": 3,
+                    "gt": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "current_recall": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "machine_ok": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "a0": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a3": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a4": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "cross_talk": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "out_domain": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "noise": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "in_place_unused": {
+                      "num": 0,
+                      "den": 3
+                    }
+                  },
+                  "candidate": {
+                    "questions": 3,
+                    "gt": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "current_recall": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "machine_ok": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "a0": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a3": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a4": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "cross_talk": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "out_domain": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "noise": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "in_place_unused": {
+                      "num": 0,
+                      "den": 3
+                    }
+                  },
+                  "verdict": "fail",
+                  "stale_binding": true
+                }
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 0,
+                "derived_from_seq": 0,
+                "state_hash": "9795721a4174373183a1dc92a2883b239deecf27f1ec791bc9f87f54b7f5525e"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "rollback-hash",
+      "category": "rollback hash",
+      "description": "rollback restores the exact historical state hash and keeps the full audit chain",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "up",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "confirm",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 2,
+          "state_version": 2,
+          "state_hash": "73bf8737907b772fc6f2acd5575be29a760c11b6c459073ab2e30f20fcf293bc",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "rollback",
+          "action": "rollback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 3,
+          "state_version": 1,
+          "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/rollback.md#S~0": {
+              "ref": "docs/rollback.md#S~0",
+              "entry_id": "e_rollback",
+              "content_hash": "hash_rollback",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-rollback": {
+              "entity_id": "ent-rollback",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-rollback-up",
+                "doc": "docs/rollback.md",
+                "docs": [
+                  "docs/rollback.md"
+                ],
+                "entity_id": "ent-rollback",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-rollback-up",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/rollback.md#S~0",
+                      "entry_id": "e_rollback",
+                      "content_hash": "hash_rollback",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/rollback.md"
+                    }
+                  ],
+                  "entity_id": "ent-rollback",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "rollback-up-key",
+                  "state_version": 1,
+                  "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-rollback-up",
+                "doc": "docs/rollback.md",
+                "docs": [
+                  "docs/rollback.md"
+                ],
+                "entity_id": "ent-rollback",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a"
+              },
+              {
+                "kind": "feedback",
+                "seq": 2,
+                "wall_ts": 2000,
+                "op": "feedback",
+                "type": "confirm",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-rollback-confirm",
+                "doc": "docs/rollback.md",
+                "docs": [
+                  "docs/rollback.md"
+                ],
+                "entity_id": "ent-rollback",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 2,
+                "state_hash": "73bf8737907b772fc6f2acd5575be29a760c11b6c459073ab2e30f20fcf293bc",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-rollback-confirm",
+                  "type": "confirm",
+                  "target_refs": [
+                    {
+                      "ref": "docs/rollback.md#S~0",
+                      "entry_id": "e_rollback",
+                      "content_hash": "hash_rollback",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/rollback.md"
+                    }
+                  ],
+                  "entity_id": "ent-rollback",
+                  "feedback_scope": "project:proj-alpha",
+                  "expected_action": "A3",
+                  "actor": "bench",
+                  "timestamp": 2000,
+                  "idempotency_key": "rollback-confirm-key",
+                  "state_version": 2,
+                  "state_hash": "73bf8737907b772fc6f2acd5575be29a760c11b6c459073ab2e30f20fcf293bc",
+                  "derived_from_seq": 2,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 2,
+                "wall_ts": 2000,
+                "op": "feedback",
+                "type": "confirm",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-rollback-confirm",
+                "doc": "docs/rollback.md",
+                "docs": [
+                  "docs/rollback.md"
+                ],
+                "entity_id": "ent-rollback",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 2,
+                "state_hash": "73bf8737907b772fc6f2acd5575be29a760c11b6c459073ab2e30f20fcf293bc"
+              },
+              {
+                "kind": "feedback_rollback",
+                "seq": 3,
+                "wall_ts": 3000,
+                "op": "feedback_rollback",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-rollback-pointer",
+                "actor": "bench",
+                "reason": "restore version 1",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+                "rollback_to": 1,
+                "event": {
+                  "op": "feedback_rollback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-rollback-pointer",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "restore version 1",
+                  "actor": "bench",
+                  "timestamp": 3000,
+                  "idempotency_key": "rollback-pointer-key",
+                  "expected_state_version": 2,
+                  "expected_state_version_set": true,
+                  "state_version": 1,
+                  "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+                  "derived_from_seq": 1,
+                  "applied": true,
+                  "rollback_to": 1
+                }
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "rollback": {
+        "scope": "project:proj-alpha",
+        "to_version": 1,
+        "target_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+        "actual_hash": "d97738b32a1f30f3f30ee3ca32417266f968916a085ee91d126afb62d3068c6a",
+        "hash_matches": true
+      },
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "replay-consistency",
+      "category": "replay 一致性",
+      "description": "verified replay reproduces projection hashes across feedback regression and rollback timeline items",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "up",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "gate-pass",
+          "action": "regression",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 2,
+          "state_version": 2,
+          "state_hash": "7c57bb779768ba48802ac5dbb9c387c54dc017bc69ae18633db42f6f70e49039",
+          "reason_codes": null,
+          "verdict": "pass",
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "rollback",
+          "action": "rollback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 3,
+          "state_version": 1,
+          "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/replay.md#S~0": {
+              "ref": "docs/replay.md#S~0",
+              "entry_id": "e_replay",
+              "content_hash": "hash_replay",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-replay": {
+              "entity_id": "ent-replay",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-up",
+                "doc": "docs/replay.md",
+                "docs": [
+                  "docs/replay.md"
+                ],
+                "entity_id": "ent-replay",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-replay-up",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/replay.md#S~0",
+                      "entry_id": "e_replay",
+                      "content_hash": "hash_replay",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/replay.md"
+                    }
+                  ],
+                  "entity_id": "ent-replay",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "replay-up-key",
+                  "state_version": 1,
+                  "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-up",
+                "doc": "docs/replay.md",
+                "docs": [
+                  "docs/replay.md"
+                ],
+                "entity_id": "ent-replay",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22"
+              },
+              {
+                "kind": "feedback_regression",
+                "seq": 2,
+                "wall_ts": 2000,
+                "op": "feedback_regression",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-gate",
+                "actor": "bench",
+                "reason": "synthetic frozen metrics; not quality evidence",
+                "reason_codes": [],
+                "state_version": 2,
+                "state_hash": "7c57bb779768ba48802ac5dbb9c387c54dc017bc69ae18633db42f6f70e49039",
+                "verdict": "pass",
+                "event": {
+                  "op": "feedback_regression",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-replay-gate",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "synthetic frozen metrics; not quality evidence",
+                  "actor": "bench",
+                  "timestamp": 2000,
+                  "idempotency_key": "replay-gate-key",
+                  "expected_state_version": 1,
+                  "expected_state_version_set": true,
+                  "state_version": 2,
+                  "state_hash": "7c57bb779768ba48802ac5dbb9c387c54dc017bc69ae18633db42f6f70e49039",
+                  "derived_from_seq": 2,
+                  "applied": true,
+                  "shadow_validated": true,
+                  "baseline": {
+                    "questions": 3,
+                    "gt": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "current_recall": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "machine_ok": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "a0": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a3": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a4": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "cross_talk": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "out_domain": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "noise": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "in_place_unused": {
+                      "num": 0,
+                      "den": 3
+                    }
+                  },
+                  "candidate": {
+                    "questions": 3,
+                    "gt": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "current_recall": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "machine_ok": {
+                      "num": 3,
+                      "den": 3
+                    },
+                    "a0": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a3": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "a4": {
+                      "num": 1,
+                      "den": 1
+                    },
+                    "cross_talk": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "out_domain": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "noise": {
+                      "num": 0,
+                      "den": 3
+                    },
+                    "in_place_unused": {
+                      "num": 0,
+                      "den": 3
+                    }
+                  },
+                  "verdict": "pass"
+                }
+              },
+              {
+                "kind": "feedback_rollback",
+                "seq": 3,
+                "wall_ts": 3000,
+                "op": "feedback_rollback",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-rollback",
+                "actor": "bench",
+                "reason": "replay rollback",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                "rollback_to": 1,
+                "event": {
+                  "op": "feedback_rollback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-replay-rollback",
+                  "feedback_scope": "project:proj-alpha",
+                  "reason": "replay rollback",
+                  "actor": "bench",
+                  "timestamp": 3000,
+                  "idempotency_key": "replay-rollback-key",
+                  "expected_state_version": 2,
+                  "expected_state_version_set": true,
+                  "state_version": 1,
+                  "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                  "derived_from_seq": 1,
+                  "applied": true,
+                  "rollback_to": 1
+                }
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        },
+        {
+          "name": "trace-up",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-up",
+                "doc": "docs/replay.md",
+                "docs": [
+                  "docs/replay.md"
+                ],
+                "entity_id": "ent-replay",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-replay-up",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/replay.md#S~0",
+                      "entry_id": "e_replay",
+                      "content_hash": "hash_replay",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/replay.md"
+                    }
+                  ],
+                  "entity_id": "ent-replay",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "replay-up-key",
+                  "state_version": 1,
+                  "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-replay-up",
+                "doc": "docs/replay.md",
+                "docs": [
+                  "docs/replay.md"
+                ],
+                "entity_id": "ent-replay",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "rollback": {
+        "scope": "project:proj-alpha",
+        "to_version": 1,
+        "target_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+        "actual_hash": "1d10bfc8584faa1eddb2e9175f66feee3a9031e94a108d298dd5b0c626d32a22",
+        "hash_matches": true
+      },
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "negative-missing-fields",
+      "category": "negative_missing_fields",
+      "description": "correction without content or kind is rejected before append",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "missing-kind",
+          "action": "feedback",
+          "pass": true,
+          "error_code": "INVALID_EVENT",
+          "error": "feedback: correction_kind must be supersede|conflict",
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "reason_codes": [],
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "missing-content",
+          "action": "feedback",
+          "pass": true,
+          "error_code": "INVALID_EVENT",
+          "error": "feedback: correction_content required",
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "reason_codes": [],
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {},
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [],
+            "states": {},
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "negative-cross-scope",
+      "category": "negative_cross_scope",
+      "description": "a target bound to another project is rejected without entering either scope",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "cross-scope-up",
+          "action": "feedback",
+          "pass": true,
+          "error_code": "CROSS_SCOPE",
+          "error": "target scope project:proj-beta does not match feedback_scope project:proj-alpha",
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "reason_codes": [],
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {},
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [],
+            "states": {},
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "negative-version-mismatch",
+      "category": "negative_version_mismatch",
+      "description": "expected_entry_version mismatch is rejected before append",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "wrong-expected-version",
+          "action": "feedback",
+          "pass": true,
+          "error_code": "VERSION_MISMATCH",
+          "error": "expected_entry_version=1 current=2",
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "reason_codes": [],
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {},
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [],
+            "states": {},
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    },
+    {
+      "id": "negative-idempotency-conflict",
+      "category": "negative_idempotency_conflict",
+      "description": "reusing a key for a different request is rejected and preserves the first state",
+      "pass": true,
+      "reason": "all expectations matched",
+      "reasons": [],
+      "steps": [
+        {
+          "id": "first-up",
+          "action": "feedback",
+          "pass": true,
+          "appended": true,
+          "applied": true,
+          "idempotent": false,
+          "seq": 1,
+          "state_version": 1,
+          "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338",
+          "reason_codes": null,
+          "stale_binding": false,
+          "stale_seqs": []
+        },
+        {
+          "id": "conflicting-down",
+          "action": "feedback",
+          "pass": true,
+          "error_code": "IDEMPOTENCY_CONFLICT",
+          "error": "idempotency key reused with a different request",
+          "appended": false,
+          "applied": false,
+          "idempotent": false,
+          "seq": 0,
+          "state_version": 0,
+          "reason_codes": [],
+          "stale_binding": false,
+          "stale_seqs": []
+        }
+      ],
+      "states": {
+        "project:proj-alpha": {
+          "schema_version": "fb-v1",
+          "scope": "project:proj-alpha",
+          "mode": "shadow_would_be",
+          "state_version": 1,
+          "derived_from_seq": 1,
+          "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338",
+          "cache_epoch": 0,
+          "invalidation_required": false,
+          "shadow_validated": false,
+          "applied_to_runtime": false,
+          "refs": {
+            "docs/idem-conflict.md#S~0": {
+              "ref": "docs/idem-conflict.md#S~0",
+              "entry_id": "e_idem_conflict",
+              "content_hash": "hash_idem_conflict",
+              "entry_version": 1,
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "entities": {
+            "ent-idem-conflict": {
+              "entity_id": "ent-idem-conflict",
+              "reputation": 5,
+              "feedback_count": 1,
+              "review": "NONE",
+              "expected_actions": [],
+              "corrections": [],
+              "last_seq": 1
+            }
+          },
+          "gaps": []
+        }
+      },
+      "replays": [
+        {
+          "name": "full",
+          "report": {
+            "chain_verified": true,
+            "items": [
+              {
+                "kind": "feedback",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-idem-conflict",
+                "doc": "docs/idem-conflict.md",
+                "docs": [
+                  "docs/idem-conflict.md"
+                ],
+                "entity_id": "ent-idem-conflict",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338",
+                "event": {
+                  "op": "feedback",
+                  "schema_version": "fb-v1",
+                  "trace_id": "trace-idem-conflict",
+                  "type": "up",
+                  "target_refs": [
+                    {
+                      "ref": "docs/idem-conflict.md#S~0",
+                      "entry_id": "e_idem_conflict",
+                      "content_hash": "hash_idem_conflict",
+                      "entry_version": 1,
+                      "scope": "project:proj-alpha",
+                      "project_id": "proj-alpha",
+                      "doc": "docs/idem-conflict.md"
+                    }
+                  ],
+                  "entity_id": "ent-idem-conflict",
+                  "feedback_scope": "project:proj-alpha",
+                  "actor": "bench",
+                  "timestamp": 1000,
+                  "idempotency_key": "same-key",
+                  "state_version": 1,
+                  "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338",
+                  "derived_from_seq": 1,
+                  "applied": true
+                }
+              },
+              {
+                "kind": "state_transition",
+                "seq": 1,
+                "wall_ts": 1000,
+                "op": "feedback",
+                "type": "up",
+                "scope": "project:proj-alpha",
+                "trace_id": "trace-idem-conflict",
+                "doc": "docs/idem-conflict.md",
+                "docs": [
+                  "docs/idem-conflict.md"
+                ],
+                "entity_id": "ent-idem-conflict",
+                "actor": "bench",
+                "reason_codes": [],
+                "state_version": 1,
+                "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338"
+              }
+            ],
+            "states": {
+              "project:proj-alpha": {
+                "state_version": 1,
+                "derived_from_seq": 1,
+                "state_hash": "20f67f470ed44b4a1d091fced844877edca0fb71b43a76c36a6cbf814c91d338"
+              }
+            },
+            "fail_closed": false,
+            "mismatches": []
+          },
+          "consistent": true,
+          "reasons": []
+        }
+      ],
+      "projection_issues": [],
+      "applied_to_runtime": false
+    }
+  ]
+}

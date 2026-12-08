@@ -1,0 +1,75 @@
+# QAQ 演示语料清单（全虚构，禁真实客户数据）
+# seed 读取本文件：接入 files → 落 projects → 应用 relations。
+# 关系策展原则：duplicate/supersede 由 ingest 机械派生；conflict 需语义判断→人策展（人工确认队列）。
+
+[[projects]]
+id    = "proj-alpha"
+name  = "智能广告平台"
+scope = "project:proj-alpha"
+
+[[projects]]
+id    = "proj-beta"
+name  = "推荐引擎"
+scope = "project:proj-beta"
+
+[[projects]]
+id    = "proj-gamma"
+name  = "数据平台"
+scope = "project:proj-gamma"
+
+[[files]]
+path        = "global/common-rules.md"
+format      = "md"
+scope       = "global"
+project_id  = ""
+source_type = "formal"
+
+[[files]]
+path        = "proj-alpha/alpha-build.md"
+format      = "md"
+scope       = "project:proj-alpha"
+project_id  = "proj-alpha"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-alpha/alpha-meeting.txt"
+format      = "text"
+scope       = "project:proj-alpha"
+project_id  = "proj-alpha"
+source_type = "meeting"
+
+[[files]]
+path        = "proj-alpha/alpha-rules.structured"
+format      = "structured"
+scope       = "project:proj-alpha"
+project_id  = "proj-alpha"
+source_type = "formal"
+
+[[files]]
+path        = "proj-beta/beta-build.md"
+format      = "md"
+scope       = "project:proj-beta"
+project_id  = "proj-beta"
+source_type = "project_doc"
+
+[[files]]
+path        = "proj-beta/beta-meeting.txt"
+format      = "text"
+scope       = "project:proj-beta"
+project_id  = "proj-beta"
+source_type = "meeting"
+
+[[files]]
+path        = "proj-gamma/gamma-rules.structured"
+format      = "structured"
+scope       = "project:proj-gamma"
+project_id  = "proj-gamma"
+source_type = "formal"
+
+# 坑3（版本冲突考点）：同一"接口超时"在两处给出矛盾值且均未定稿 → conflict 关系 → A3 双面呈现
+[[relations]]
+relation      = "conflict"
+from_path     = "proj-alpha/alpha-build.md"
+from_contains = "默认超时 60 秒"
+to_path       = "proj-alpha/alpha-meeting.txt"
+to_contains   = "降到 30 秒"

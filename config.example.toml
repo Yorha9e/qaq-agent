@@ -1,0 +1,108 @@
+# QAQ public example config. Copy to config.toml and replace placeholders.
+# No real credentials, internal paths, or project identifiers are included.
+
+[llm]
+base_url   = "http://127.0.0.1:51142/compat/v1"
+model      = "step-5-preview"
+api_key    = ""
+max_tokens = 131072 # 旧配置别名；实际 wire 优先使用 max_output_tokens
+max_output_tokens = 131072 # 所有模型调用统一输出上限（128K）
+reasoning_effort = "max"
+context_window = 1000000
+temperature = 0
+stream     = true
+
+[embedding]
+base_url  = "http://localhost:11434/v1"
+model     = "bge-m3"
+dimension = 1024
+api_key  = ""
+
+[prompt]
+gen_version = "gen-v2"
+# evidence_order = "fuse_desc" # fuse_desc|status_grouped|domain_grouped
+
+[retrieval]
+top_k          = 20
+context_budget = 6
+min_sim        = 0.55
+
+[recall]
+dense               = true
+bm25                = true
+entity              = true
+title               = true
+time                = true
+per_channel_k       = 20
+bm25_k              = 0
+rrf_k               = 60
+pool_cap            = 40
+bm25_theta          = 0.0
+bm25_qualified_rank = 5
+
+[credit.weights]
+fresh  = 0.30
+auth   = 0.30
+scope  = 0.25
+anchor = 0.15
+
+[credit.penalty]
+conflict        = 0.30
+answer_conflict = 0.30
+
+[credit.fusion]
+alpha_sim   = 0.60
+beta_credit = 0.40
+
+[credit.bands]
+answer   = 0.75
+caveat   = 0.50
+clarify  = 0.30
+
+[credit.attribution]
+inference_min = 0.80
+
+[credit.answer]
+w_max   = 0.40
+w_mean  = 0.40
+w_count = 0.20
+
+[credit]
+supplement_rounds = 1
+context_budget    = 6
+selection         = "fuse_desc" # fuse_desc|document_diverse
+
+[beta]
+enable        = false
+namespace     = "project:beta-gov"
+fuse_v0       = false
+repo_path     = ""
+schema_version = "gov-v2"
+
+[bench]
+qualification_mode           = "legacy"
+gov_probe_qualification_mode = "beta"
+
+[storage]
+sqlite_path         = "qaq.db"
+trace_dir           = "traces"
+snapshot_ttl_minutes = 30
+
+[server]
+addr = "127.0.0.1:8096"
+
+[[server.tokens]]
+token    = "replace-me"
+identity = "local-user"
+projects = ["proj-alpha"]
+orgs     = []
+global   = false
+
+[feishu]
+mode = "longconn"
+
+[risk.costs]
+wrong_project   = 10.0
+fabricated      = 8.0
+correct_abstain = 1.0
+ask_extra       = 0.2
